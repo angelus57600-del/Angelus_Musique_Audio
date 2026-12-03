@@ -18,13 +18,13 @@ if exist "dist\Angelus_Musique_Audio\Angelus_Musique_Audio.exe" (
 )
 
 if exist ".venv\Scripts\pythonw.exe" (
-    echo Lancement via l'environnement virtuel (.venv)...
+    echo Lancement via l'environnement virtuel .venv...
     start "" "%~dp0.venv\Scripts\pythonw.exe" "%~dp0Angelus_Musique_Audio.py"
     exit /b 0
 )
 
 if exist ".venv\Scripts\python.exe" (
-    echo Lancement via l'environnement virtuel (.venv)...
+    echo Lancement via l'environnement virtuel .venv...
     ".venv\Scripts\python.exe" "Angelus_Musique_Audio.py"
     if !errorlevel! neq 0 (
         echo [ERREUR] Le logiciel s'est arrete avec une erreur.
@@ -35,35 +35,26 @@ if exist ".venv\Scripts\python.exe" (
 )
 
 set "PYTHON_CMD="
-set "PYTHON_LIST=%TEMP%\angelus_python_versions.txt"
 
-where py >nul 2>&1
+py -3.12 --version >nul 2>&1
 if !errorlevel! equ 0 (
-    py -0p 1>"%PYTHON_LIST%" 2>nul
-    if exist "%PYTHON_LIST%" (
-        findstr /L /C:"-V:3.12" "%PYTHON_LIST%" >nul
-        if !errorlevel! equ 0 (
-            set "PYTHON_CMD=py -3.12"
-            del "%PYTHON_LIST%" >nul 2>&1
-            goto :launch
-        )
-        findstr /L /C:"-V:3.11" "%PYTHON_LIST%" >nul
-        if !errorlevel! equ 0 (
-            set "PYTHON_CMD=py -3.11"
-            del "%PYTHON_LIST%" >nul 2>&1
-            goto :launch
-        )
-        del "%PYTHON_LIST%" >nul 2>&1
-    )
+    set "PYTHON_CMD=py -3.12"
+    goto :launch
 )
 
-where python >nul 2>&1
+py -3.11 --version >nul 2>&1
+if !errorlevel! equ 0 (
+    set "PYTHON_CMD=py -3.11"
+    goto :launch
+)
+
+python --version >nul 2>&1
 if !errorlevel! equ 0 (
     set "PYTHON_CMD=python"
     goto :launch
 )
 
-where python3 >nul 2>&1
+python3 --version >nul 2>&1
 if !errorlevel! equ 0 (
     set "PYTHON_CMD=python3"
     goto :launch
