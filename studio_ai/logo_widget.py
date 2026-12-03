@@ -314,5 +314,5 @@ class AngelusSplashScreen(QWidget):
 
     def _on_faded(self) -> None:
         self.logo.set_loading(False)
-        self.close()
         self.finished.emit()
+        self.close()

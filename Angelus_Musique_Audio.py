@@ -576,13 +576,18 @@ class AngelusAudioApp:
         self._refresh_input_devices()
         self._apply_startup_diagnostics()
         if show_splash:
+            self.qt_app.setQuitOnLastWindowClosed(False)
             self._splash = AngelusSplashScreen()
-            self._splash.finished.connect(self.window.show)
+            self._splash.finished.connect(self._on_splash_finished)
             self._splash.start()
         else:
             self.window.show()
         if auto_exec:
             sys.exit(self.qt_app.exec())
+
+    def _on_splash_finished(self):
+        self.window.show()
+        self.qt_app.setQuitOnLastWindowClosed(True)
 
     def _setup_shortcuts(self):
         QShortcut(QKeySequence("Ctrl+O"), self.window, activated=self._browse_files)
