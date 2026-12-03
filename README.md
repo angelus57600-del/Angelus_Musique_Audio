@@ -74,11 +74,11 @@ Il permet de charger plusieurs pistes (ou un mix unique), de visualiser les form
 ## Installation & Lancement
 
 ### Depuis les sources (Python 3.11 / 3.12)
-```bash
-pip install -r requirements.txt
-python Angelus_Musique_Audio.py
+```bat
+Installer_Angelus_Audio.bat
 ```
-Ou double-cliquez simplement sur `Lancer_Angelus_Audio.bat`.
+L'installateur crée un environnement virtuel (`.venv`), installe les dépendances et ajoute les raccourcis sur le Bureau et dans le Menu Démarrer.  
+Ensuite, double-cliquez simplement sur **`Lancer_Angelus_Audio.bat`** (ou sur le raccourci du Bureau).
 
 ### Compilation en exécutable Windows (`.exe`)
 ```bat
