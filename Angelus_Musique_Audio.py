@@ -120,7 +120,7 @@ LANE_HEIGHT = 72
 
 GLOBAL_QSS = f"""
 QMainWindow, QDialog {{ background: {BG_ROOT}; }}
-QWidget {{ color: {TEXT}; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; }}
+QWidget {{ color: {TEXT}; font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 13px; }}
 QLabel {{ background: transparent; }}
 QPushButton {{
     background: {BG_CARD_ALT};

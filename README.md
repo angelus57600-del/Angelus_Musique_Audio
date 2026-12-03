@@ -18,7 +18,7 @@
 
 ## Présentation
 
-**Angelus Musique Audio** est un studio audio multipiste de bureau sous Windows conçu avec **PySide6**.  
+**Angelus Musique Audio** est un studio audio multipiste multiplateforme (**Windows, macOS, Linux**) conçu avec **PySide6**.  
 Il permet de charger plusieurs pistes (ou un mix unique), de visualiser les formes d'onde, de couper/isoler des pistes en direct, d'enregistrer au micro, de transformer la voix et de séparer automatiquement la musique et les voix grâce à l'IA (`htdemucs` + découpage vocal par phrases `voice-split-v4`).
 
 ---
@@ -71,20 +71,24 @@ Il permet de charger plusieurs pistes (ou un mix unique), de visualiser les form
 
 ---
 
-## Installation & Lancement
+## Installation & Lancement (Windows, macOS, Linux)
 
-### Depuis les sources (Python 3.11 / 3.12)
-```bat
-Installer_Angelus_Audio.bat
-```
-L'installateur crée un environnement virtuel (`.venv`), installe les dépendances et ajoute les raccourcis sur le Bureau et dans le Menu Démarrer.  
-Ensuite, double-cliquez simplement sur **`Lancer_Angelus_Audio.bat`** (ou sur le raccourci du Bureau).
+### Windows
+1. Double-cliquez sur **`Installer_Angelus_Audio.bat`** (crée `.venv`, installe les dépendances et ajoute les raccourcis Bureau / Menu Démarrer).
+2. Lancez via **`Lancer_Angelus_Audio.bat`** ou le raccourci du Bureau.
 
-### Compilation en exécutable Windows (`.exe`)
-```bat
-compile.bat
+### macOS & Linux
+```bash
+chmod +x installer.sh lancer.sh compile.sh
+./installer.sh
+./lancer.sh
 ```
-L'exécutable compilé est généré dans `dist\Angelus_Musique_Audio\Angelus_Musique_Audio.exe`.
+L'installateur crée un environnement virtuel (`.venv`), installe les dépendances et ajoute un raccourci sur le Bureau (`Angelus Musique Audio.command` sur macOS, `.desktop` sur Linux).  
+*(Sous Linux Debian/Ubuntu, si `sounddevice` a besoin de PortAudio : `sudo apt install libportaudio2`.)*
+
+### Compilation en exécutable autonome
+- **Windows** : `compile.bat` → génère `dist\Angelus_Musique_Audio\Angelus_Musique_Audio.exe`
+- **macOS / Linux** : `./compile.sh` → génère `dist/Angelus_Musique_Audio.app` (macOS) ou `dist/Angelus_Musique_Audio/Angelus_Musique_Audio` (Linux)
 
 ---
 
