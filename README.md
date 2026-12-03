@@ -8,6 +8,12 @@
   <strong>Studio audio multipiste &amp; séparation IA (PySide6 · Demucs · SoundDevice)</strong>
 </p>
 
+<p align="center">
+  <a href="https://github.com/angelus57600-del/Angelus_Musique_Audio/releases/latest">
+    <strong>Télécharger la dernière version (Release v6.0)</strong>
+  </a>
+</p>
+
 ---
 
 ## Présentation
