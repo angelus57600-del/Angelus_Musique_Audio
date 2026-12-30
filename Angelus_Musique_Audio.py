@@ -93,7 +93,14 @@ from studio_ai.transport import PlaybackVisualState
 
 
 ROOT = Path(__file__).resolve().parent
-DIAG_LOG_PATH = ROOT / "angelus_audio_diagnostic.log"
+if os.environ.get("ANGELUS_AUDIO_PACKAGED"):
+    # Paquets Linux/macOS : ne rien ecrire dans l'application elle-meme.
+    LOG_DIR = Path.home() / ".angelus_studio_cache"
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    os.chdir(LOG_DIR)
+else:
+    LOG_DIR = ROOT
+DIAG_LOG_PATH = LOG_DIR / "angelus_audio_diagnostic.log"
 
 # ── Palette moderne sobre ──────────────────────────────────────────────────────
 BG_ROOT = "#101317"

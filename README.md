@@ -77,7 +77,11 @@ Il permet de charger plusieurs pistes (ou un mix unique), de visualiser les form
 1. Double-cliquez sur **`Installer_Angelus_Audio.bat`** (crée `.venv`, installe les dépendances et ajoute les raccourcis Bureau / Menu Démarrer).
 2. Lancez via **`Lancer_Angelus_Audio.bat`** ou le raccourci du Bureau.
 
-### macOS & Linux
+### macOS & Linux — version prête à lancer
+- **Linux (x64)** : `Angelus_Musique_Audio-Linux-x86_64.tar.gz` ([Releases](https://github.com/angelus57600-del/Angelus_Musique_Audio/releases/latest)). Extraire puis lancer `./Angelus_Musique_Audio/Angelus_Musique_Audio`. Sous Debian/Ubuntu, installer d'abord : `sudo apt install libportaudio2 libxcb-cursor0`. La séparation IA y utilise le processeur.
+- **macOS** : `Angelus_Musique_Audio-macOS-AppleSilicon.zip` (puces M1 et suivantes) ou `Angelus_Musique_Audio-macOS-Intel.zip`. Extraire puis ouvrir l'application. Elle n'est pas signée par Apple : au premier lancement, autorisez-la dans *Réglages Système > Confidentialité et sécurité*.
+
+### macOS & Linux — depuis les sources (carte NVIDIA possible sous Linux)
 ```bash
 chmod +x installer.sh lancer.sh compile.sh
 ./installer.sh
