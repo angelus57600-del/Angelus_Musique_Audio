@@ -8,3 +8,8 @@ imageio-ffmpeg>=0.4.9
 # Séparation de pistes (studio_ai) — lourd, installer avec la bonne version CUDA/CPU
 torch>=2.0
 demucs>=4.0
+# Mac Intel : dernieres versions de PyTorch encore publiees pour ce processeur
+torch==2.2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+torchaudio==2.2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+demucs==4.0.1; sys_platform == "darwin" and platform_machine == "x86_64"
+numpy<2; sys_platform == "darwin" and platform_machine == "x86_64"
